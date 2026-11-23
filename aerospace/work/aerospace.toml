@@ -128,7 +128,7 @@ alt-1 = ['workspace 1', 'layout horizontal','exec-and-forget open "/Applications
 alt-b = ['workspace B', 'layout horizontal', 'exec-and-forget open "/Applications/Brave Browser.app"']
 alt-m = ['workspace M', 'layout horizontal', 'exec-and-forget open "/Applications/Mattermost.app"']
 alt-i = ['workspace I', 'layout horizontal', 'exec-and-forget open -a "IntelliJ IDEA"']
-alt-t = ['workspace T', 'layout horizontal', 'exec-and-forget open "/Applications/Ghostty.app"']
+alt-t = ['workspace T', 'layout horizontal', 'exec-and-forget open "/Applications/Rex.app"']
 alt-o = ['workspace O', 'layout horizontal', 'exec-and-forget open "/Applications/Microsoft Outlook.app"']
 alt-r = ['workspace R', 'layout horizontal']
 alt-e = ['workspace E', 'layout horizontal']
@@ -151,7 +151,7 @@ alt-ctrl-d = 'exec-and-forget open -a "/Applications/draw.io.app"'
 alt-ctrl-b = 'exec-and-forget open -a "/Applications/Brave Browser.app"'
 
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = "move-node-to-workspace T"
 
 [[on-window-detected]]

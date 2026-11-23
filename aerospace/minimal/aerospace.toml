@@ -127,7 +127,7 @@ alt-shift-l = 'exec-and-forget layout=$(/opt/homebrew/bin/aerospace list-workspa
 alt-1 = ['workspace 1', 'layout horizontal']
 alt-2 = ['workspace 2', 'layout horizontal']
 alt-3 = ['workspace 3', 'layout horizontal', 'exec-and-forget open "/Applications/Google Chrome.app"']
-alt-4 = ['workspace 4', 'layout horizontal', 'exec-and-forget open "/Applications/Ghostty.app"']
+alt-4 = ['workspace 4', 'layout horizontal', 'exec-and-forget open "/Applications/Rex.app"']
 alt-5 = ['workspace 5', 'layout horizontal']
 alt-6 = ['workspace 6', 'layout horizontal']
 alt-7 = ['workspace 7', 'layout horizontal']
@@ -145,7 +145,7 @@ alt-shift-7 = 'move-node-to-workspace 7'
 alt-ctrl-b = 'exec-and-forget open -a "/Applications/Google Chrome.app"'
 
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = "move-node-to-workspace 4"
 
 [[on-window-detected]]

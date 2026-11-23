@@ -34,61 +34,21 @@ link_btop_theme() {
   ln -sfn "$source" "$target"
 }
 
-link_voxtype_macos_config() {
-  if [[ "$(uname -s)" != "Darwin" ]]; then
-    return 0
-  fi
-
-  local source="$HOME/.config/voxtype/config.toml"
-  local target_dir="$HOME/Library/Application Support/voxtype"
-  local target="$target_dir/config.toml"
+# Preserve a local init.lua on machines where Rex already created one, then
+# replace it with the repository-managed config.
+stow_rex_config() {
+  local target_dir="$HOME/.config/rex"
+  local target="$target_dir/init.lua"
 
   mkdir -p "$target_dir"
 
-  if [[ -L "$target" ]]; then
-    if [[ "$(readlink "$target")" == "$source" ]]; then
-      echo "Voxtype macOS config symlink already exists. Skipping..."
-      return 0
-    fi
-
-    echo "Updating Voxtype macOS config symlink from $target to $source"
-    ln -sfn "$source" "$target"
-    return 0
-  fi
-
-  if [[ -e "$target" ]]; then
+  if [[ -e "$target" && ! -L "$target" ]]; then
     local backup="$target.backup.$(date +%Y%m%d-%H%M%S)"
-    echo "Backing up existing Voxtype macOS config to $backup"
+    echo "Backing up existing Rex config to $backup"
     mv "$target" "$backup"
   fi
 
-  echo "Creating Voxtype macOS config symlink from $target to $source"
-  ln -s "$source" "$target"
-}
-
-# Nothing else on macOS starts the daemon - the brew cask only ships the CLI
-# binary, so without this F9 silently does nothing after a login/reboot.
-# Voxtype.app is adhoc-signed and macOS ties the Accessibility/Input-Monitoring
-# grant to that signature, so re-running app-bundle invalidates the grant and
-# typing silently stops. Only install when missing; re-run by hand after
-# `brew upgrade voxtype` (then re-grant permissions in System Settings).
-setup_voxtype_macos_app() {
-  if [[ "$(uname -s)" != "Darwin" ]]; then
-    return 0
-  fi
-
-  if ! command -v voxtype >/dev/null 2>&1; then
-    echo "voxtype not installed. Skipping app bundle setup..."
-    return 0
-  fi
-
-  if [[ -d /Applications/Voxtype.app ]]; then
-    echo "Voxtype.app already installed. Skipping..."
-    return 0
-  fi
-
-  echo "Installing Voxtype.app (Login Item) so the daemon starts on login..."
-  voxtype setup app-bundle
+  stow_folder "$target_dir" rex
 }
 
 # Stow links the folders in the repository to the specified config locations so that the system finds them
@@ -100,6 +60,7 @@ minimal)
   stow_folder "$HOME"/ zsh
   stow_folder "$HOME"/.config/nvim/ nvim
   stow_folder "$HOME"/.config/ghostty/ ghostty
+  stow_rex_config
   stow_folder "$HOME"/.config/herdr/ herdr
   stow_folder "$HOME"/.config/sketchybar/ sketchybar
   ln -sf ~/dotfiles/sketchybar/minimal/sketchybarrc "$HOME"/.config/sketchybar/sketchybarrc
@@ -109,10 +70,7 @@ minimal)
   stow_folder "$HOME"/ tmux
   stow_folder "$HOME"/.config/sesh/ sesh
   stow_folder "$HOME"/.config/btop/ btop
-  stow_folder "$HOME"/.config/voxtype/ voxtype
   stow_folder "$HOME"/.config/hunk/ hunk
-  link_voxtype_macos_config
-  setup_voxtype_macos_app
   ;;
 work)
   stow_folder "$HOME"/.config/fastfetch/ fastfetch
@@ -120,6 +78,7 @@ work)
   stow_folder "$HOME"/ zsh
   stow_folder "$HOME"/.config/nvim/ nvim
   stow_folder "$HOME"/.config/ghostty/ ghostty
+  stow_rex_config
   stow_folder "$HOME"/.config/herdr/ herdr
   stow_folder "$HOME"/.config/sketchybar/ sketchybar
   ln -sf ~/dotfiles/sketchybar/work/sketchybarrc "$HOME"/.config/sketchybar/sketchybarrc
@@ -132,9 +91,6 @@ work)
   stow_folder "$HOME"/ ideavimrc
   stow_folder "$HOME"/ ataman
   cd ~/dotfiles || exit
-  stow_folder "$HOME"/.config/voxtype/ voxtype
-  link_voxtype_macos_config
-  setup_voxtype_macos_app
   stow_folder "$HOME"/.config/hunk/ hunk
   ;;
 omarchy)

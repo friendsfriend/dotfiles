@@ -41,7 +41,7 @@ The scripts area SHALL link repository config areas into their expected user con
 
 #### Scenario: macOS profile configs are linked
 - **WHEN** the selected profile is `minimal` or `work`
-- **THEN** the script SHALL link the macOS-relevant config areas and select the matching SketchyBar entrypoint
+- **THEN** the script SHALL link the macOS-relevant config areas for that profile without linking AeroSpace or SketchyBar
 
 #### Scenario: Omarchy profile configs are linked
 - **WHEN** the selected profile is `omarchy`

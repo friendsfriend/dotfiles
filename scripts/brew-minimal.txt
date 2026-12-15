@@ -6,7 +6,6 @@ eza
 zoxide
 fzf
 node
-sketchybar
 fd
 thefuck
 jq

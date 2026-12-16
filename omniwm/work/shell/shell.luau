@@ -6,7 +6,7 @@ return {
             center = {
                 "calendar", "scratchpads", "media",
             },
-            trailing = { "work-badges", "brew-outdated", "notifications", "input-source", "volume", "battery-details", "system-stats", "wifi", "control-center", "clock" },
+            trailing = { "work-badges", "brew-outdated", "input-source", "volume", "battery-details", "system-stats", "wifi", "control-center", "clock" },
             widgets = { calendar = { agendaEvents = 10 } },
         },
     },
